@@ -1,0 +1,9 @@
+dependencies {
+    // API: 이 모듈을 쓰는 곳에도 전파됨
+    api 'org.springframework.boot:spring-boot-starter-batch'
+    api 'org.springframework.boot:spring-boot-starter-data-jpa'
+    api 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Implementation: 내부 로직용
+    implementation 'com.google.code.gson:gson'
+}

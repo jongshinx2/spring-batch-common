@@ -1,0 +1,4 @@
+rootProject.name = 'spring-batch-common'
+
+include 'spring-batch-common-core'
+include 'spring-batch-common-integration-test'

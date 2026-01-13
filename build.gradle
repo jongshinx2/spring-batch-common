@@ -1,0 +1,50 @@
+// Root build.gradle
+plugins {
+    id 'java-library'
+    id 'org.springframework.boot' version '3.2.0' apply false
+    id 'io.spring.dependency-management' version '1.1.4' apply false
+    id 'maven-publish'
+}
+
+allprojects {
+    group = 'com.company'
+    version = '1.0.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'io.spring.dependency-management'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'maven-publish' // 배포 플러그인 공통 적용
+
+    sourceCompatibility = '21'
+
+    // 모든 모듈에서 Spring Boot 버전 관리 (BOM)
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:3.2.0"
+        }
+    }
+
+    dependencies {
+        // 모든 모듈에서 공통으로 쓰는 라이브러리 (Lombok 등)
+        compileOnly 'org.projectlombok:lombok'
+        annotationProcessor 'org.projectlombok:lombok'
+        annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    }
+
+    // 모든 하위 모듈 테스트 설정
+    test {
+        useJUnitPlatform()
+    }
+
+    // bootJar 비활성화 (라이브러리 모듈들이므로)
+    tasks.named('jar') {
+        enabled = true
+        archiveClassifier = ''
+    }
+}
