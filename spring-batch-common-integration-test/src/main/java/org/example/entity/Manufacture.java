@@ -21,7 +21,7 @@ public class Manufacture {
     private long price;
 
     @Builder
-    public Manufacture(long id, String name, long price) {
+    public Manufacture(String name, long price) {
         this.name = name;
         this.price = price;
     }
