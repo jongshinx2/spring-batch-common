@@ -1,10 +1,10 @@
-package org.example.job;
+package io.github.spring.batch.common.job;
 
-import org.example.TestBatchConfig;
-import org.example.entity.Manufacture;
-import org.example.entity.ManufactureBackup;
-import org.example.entity.ManufactureBackupRepository;
-import org.example.entity.ManufactureRepository;
+import io.github.spring.batch.common.TestBatchConfig;
+import io.github.spring.batch.common.entity.Manufacture;
+import io.github.spring.batch.common.entity.ManufactureBackup;
+import io.github.spring.batch.common.entity.ManufactureBackupRepository;
+import io.github.spring.batch.common.entity.ManufactureRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -58,6 +58,7 @@ class BatchConfigTest {
 
         JobParameters jobParameters = new JobParametersBuilder()
                 .addString("txDate", txDate.format(FORMATTER))
+                .addString("time", String.valueOf(System.currentTimeMillis()))
                 .toJobParameters();
 
         //when

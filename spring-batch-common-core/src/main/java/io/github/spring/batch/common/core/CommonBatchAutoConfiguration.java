@@ -1,8 +1,5 @@
-package org.example;
+package io.github.spring.batch.common.core;
 
-import org.example.core.CustomJobBuilder;
-import org.example.core.CustomStepBuilder;
-import org.example.core.GlobalJobListener;
 import org.springframework.batch.core.JobExecutionListener;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;

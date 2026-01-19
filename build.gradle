@@ -1,13 +1,13 @@
 // Root build.gradle
 plugins {
     id 'java-library'
-    id 'org.springframework.boot' version '3.2.0' apply false
-    id 'io.spring.dependency-management' version '1.1.4' apply false
+    id 'org.springframework.boot' version '3.2.0' apply false // 하위 모듈에서만 사용
+    id 'io.spring.dependency-management' version '1.1.4' apply false // 하위 모듈에서만 사용
     id 'maven-publish'
 }
 
 allprojects {
-    group = 'com.company'
+    group = 'io.github.jongshinx2.spring-batch-common'
     version = '1.0.0-SNAPSHOT'
 
     repositories {
@@ -46,5 +46,24 @@ subprojects {
     tasks.named('jar') {
         enabled = true
         archiveClassifier = ''
+    }
+
+    // 배포
+    publishing {
+        publications {
+            maven(MavenPublication) {
+                from components.java
+                artifactId = project.name
+
+                versionMapping {
+                    usage('java-api') {
+                        fromResolutionOf('runtimeClasspath')
+                    }
+                    usage('java-runtime') {
+                        fromResolutionOf('runtimeClasspath')
+                    }
+                }
+            }
+        }
     }
 }

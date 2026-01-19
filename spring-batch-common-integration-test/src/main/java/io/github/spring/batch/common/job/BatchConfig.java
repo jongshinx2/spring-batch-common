@@ -1,11 +1,11 @@
-package org.example.job;
+package io.github.spring.batch.common.job;
 
 import jakarta.persistence.EntityManagerFactory;
 import lombok.RequiredArgsConstructor;
-import org.example.core.CustomJobBuilder;
-import org.example.core.CustomStepBuilder;
-import org.example.entity.Manufacture;
-import org.example.entity.ManufactureBackup;
+import io.github.spring.batch.common.core.CustomJobBuilder;
+import io.github.spring.batch.common.core.CustomStepBuilder;
+import io.github.spring.batch.common.entity.Manufacture;
+import io.github.spring.batch.common.entity.ManufactureBackup;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.item.ItemProcessor;

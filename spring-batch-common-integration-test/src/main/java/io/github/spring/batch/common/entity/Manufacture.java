@@ -1,4 +1,4 @@
-package org.example.entity;
+package io.github.spring.batch.common.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,20 +11,18 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @Entity
-public class ManufactureBackup {
+public class Manufacture {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long originId;
 
     private String name;
     private long price;
 
     @Builder
-    public ManufactureBackup(Manufacture manufacture) {
-        this.originId = manufacture.getId();
-        this.name = manufacture.getName();
-        this.price = manufacture.getPrice();
+    public Manufacture(String name, long price) {
+        this.name = name;
+        this.price = price;
     }
 }

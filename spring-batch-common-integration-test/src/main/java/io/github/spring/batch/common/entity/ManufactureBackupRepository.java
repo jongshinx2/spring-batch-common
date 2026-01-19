@@ -1,4 +1,4 @@
-package org.example.entity;
+package io.github.spring.batch.common.entity;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,4 +1,4 @@
-package org.example.core;
+package io.github.spring.batch.common.core;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.batch.core.repository.JobRepository;
